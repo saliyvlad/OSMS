@@ -1,0 +1,385 @@
+% !TEX program = xelatex
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\pagestyle{plain}
+\parindent=1.25cm
+\usepackage{indentfirst}
+
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true,forceheadingpunctuation=false]{russian}
+\setotherlanguages{english}
+
+\IfFontExistsTF{Times New Roman}
+{\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]}
+{\setmainfont[Script=Cyrillic]{FreeSerif}}
+
+\IfFontExistsTF{Courier New}
+{\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]}
+{\setmonofont[Script=Cyrillic]{FreeMono}}
+
+\IfFontExistsTF{Arial}
+{\setsansfont{Arial}
+\newfontfamily\cyrillicfontsf{Arial}[Script=Cyrillic]}
+{\setsansfont[Script=Cyrillic]{FreeSans}}
+
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\raggedright}
+\setbeforesecskip{20pt} \setaftersecskip{20pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{20pt} \setaftersubsecskip{20pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+\addto\captionsrussian{\renewcommand\contentsname{Оглавление}}
+\setrmarg{2.55em plus1fil}
+\renewcommand{\aftertoctitle}{\afterchaptertitle \vspace{-\cftbeforechapterskip}}
+\renewcommand*{\cftchapternumwidth}{1.5em}
+\renewcommand*{\cftchapterfont}{\normalfont}
+\renewcommand*{\cftchapterpagefont}{\normalfont}
+\renewcommand*{\cftchapterdotsep}{\cftdotsep}
+\renewcommand*{\cftdotsep}{1}
+\renewcommand*{\cftchapterleader}{\cftdotfill{\cftchapterdotsep}}
+\maxtocdepth{chapter}
+
+\tolerance 1414
+\hbadness 1414
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\vfuzz \hfuzz
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=4991
+
+\makeatletter
+    \def\russian@Alph#1{\ifcase#1\or
+       А\or Б\or В\or Г\or Д\or Е\or Ж\or
+       И\or К\or Л\or М\or Н\or
+       П\or Р\or С\or Т\or У\or Ф\or Х\or
+       Ц\or Ш\or Щ\or Э\or Ю\or Я\else\xpg@ill@value{#1}{russian@Alph}\fi}
+    \def\russian@alph#1{\ifcase#1\or
+       а\or б\or в\or г\or д\or е\or ж\or
+       и\or к\or л\or м\or н\or
+       п\or р\or с\or т\or у\or ф\or х\or
+       ц\or ш\or щ\or э\or ю\or я\else\xpg@ill@value{#1}{russian@alph}\fi}
+\makeatother
+
+\usepackage{graphicx, caption, subcaption}
+\graphicspath{{images/}}
+\captionsetup[figure]{font=small, width=\textwidth, name=Рисунок, justification=centering}
+\captionsetup[subfigure]{font=small}
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=justified}
+\captiondelim{ — }
+\setkeys{Gin}{width=\textwidth}
+\renewcommand{\thesubfigure}{\asbuk{subfigure}}
+\usepackage[section]{placeins}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linktoc=all, linktocpage=true, linkcolor=red, citecolor=red}
+
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{--}}
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\labelenumiii}{\arabic{enumiii})}
+\setlist{noitemsep, leftmargin=*}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{leftmargin=\parindent}
+\setlist[3]{leftmargin=\parindent}
+
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\counterwithout{table}{chapter}
+
+\usepackage{csquotes}
+\usepackage[%
+backend=biber, bibencoding=utf8, sorting=none, style=gost-numeric,
+language=auto, autolang=other, sortcites=true, movenames=false,
+maxnames=5, minnames=3, doi=false, isbn=false,
+]{biblatex}[2016-09-17]
+\DeclareDelimFormat{bibinitdelim}{}
+\addbibresource{bibl_osms.bib}
+
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+        \step[fieldsource=title, match=\regexp{^\P{Cyrillic}*\p{Cyrillic}.*}, final]
+        \step[fieldset=langid, fieldvalue={russian}]
+    }
+    \map{
+        \step[fieldset=langid, fieldvalue={english}]
+    }
+  }
+}
+
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{longtable,ltcaption}
+\usepackage{multirow,makecell}
+\usepackage{booktabs}
+\usepackage{soulutf8}
+\usepackage{icomma}
+\usepackage{hyphenat}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fvextra}
+
+\begin{document}
+
+% ======================= ТИТУЛЬНЫЙ ЛИСТ (образец отчёта 1) =======================
+\thispagestyle{empty}
+\begin{center}
+    Федеральное государственное образовательное бюджетное \\ учреждение высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики» \\
+    (ФГОБУ ВО «СибГУТИ»)
+\end{center}
+
+\vfill
+
+\begin{center}
+    Основы систем мобильной связи \\
+    Лабораторная работа 2
+\end{center}
+
+\vfill
+
+\noindent\hfill Выполнил: Салий Владислав Павлович, ИКС-431
+
+\vspace{6pt}
+
+\noindent\hfill Вариант 18
+
+\vfill
+
+\begin{center}
+    Новосибирск 2026
+\end{center}
+
+\newpage
+\setcounter{page}{2}
+\OnehalfSpacing*
+
+\tableofcontents*
+\newpage
+
+% ======================= 1. ЦЕЛЬ РАБОТЫ =======================
+\chapter{Цель работы}
+Получить представление о проектировании покрытия сетей мобильной связи и научиться рассчитывать радиус действия (радиопокрытие) отдельных базовых станций (сот) на основе моделей распространения радиосигнала и бюджетов восходящего и нисходящего каналов~\cite{drozdova2018lte,osms_zanyatie2}.
+
+% ======================= 2. КРАТКИЕ ТЕОРЕТИЧЕСКИЕ СВЕДЕНИЯ =======================
+\chapter{Краткие теоретические сведения}
+
+\section{Бюджет канала и максимально допустимые потери}
+
+Чувствительность приёмника определяется уровнем собственного шума и требуемым отношением сигнал/помеха (формула 2.17):
+\begin{equation}
+    \text{RxSens} = \text{NF} + N_\text{th} + \text{SINR}_\text{req},
+    \label{eq:rxsens}
+\end{equation}
+где тепловой (джонсоновский) шум приёмника в полосе $B$ (формула 2.18):
+\begin{equation}
+    N_\text{th} = -174 + 10\lg B_\text{[Гц]}\ \text{дБм}.
+    \label{eq:thermal}
+\end{equation}
+
+Максимально допустимые потери пути (MAPL) --- разность между эффективной изотропной мощностью передатчика и чувствительностью приёмника с учётом запасов. Для нисходящего (DL) и восходящего (UL) каналов (формулы 2.19, 2.20):
+\begin{equation}
+\begin{split}
+    \text{MAPL}_\text{DL} &= \text{TxPowerBS} - \text{FeederLoss} + \text{AntGainBS} + \text{MIMOGain}\\
+    &\quad {} - \text{IM} - \text{PenetrationM} - \text{RxSens}_\text{UE},
+\end{split}
+    \label{eq:mapl-dl}
+\end{equation}
+\begin{equation}
+\begin{split}
+    \text{MAPL}_\text{UL} &= \text{TxPowerUE} - \text{FeederLoss} + \text{AntGainBS} + \text{MIMOGain}\\
+    &\quad {} - \text{IM} - \text{PenetrationM} - \text{RxSens}_\text{BS}.
+\end{split}
+    \label{eq:mapl-ul}
+\end{equation}
+
+\section{Модели распространения сигнала}
+
+\textbf{Модель свободного пространства (FSM/FSPM)} --- формула 2.2:
+\begin{equation}
+    \text{PL}_\text{FS} = 20\lg\!\left(\frac{4\pi d f}{c}\right)\ \text{дБ},
+    \label{eq:fsm}
+\end{equation}
+где $d$ --- расстояние, м; $f$ --- частота, Гц; $c=3\cdot10^8$~м/с. Эталонная модель без учёта среды.
+
+\textbf{Городская микросота NLOS (UMiNLOS)} --- формула 2.3 (для помещений и микро/фемтосот):
+\begin{equation}
+    \text{PL}_\text{UMi} = 26\lg f_\text{[ГГц]} + 22{,}7 + 36{,}7\lg d_\text{[м]}\ \text{дБ}.
+    \label{eq:uminlos}
+\end{equation}
+
+\textbf{COST 231 Hata} --- обобщение Окумуры--Хаты для макросот (формула 2.4):
+\begin{equation}
+    \text{PL}_\text{C231} = A + B\lg f - 13{,}82\lg h_\text{BS} - a(h_\text{ms}) + L_\text{clutter} + s\lg d,
+    \label{eq:cost231}
+\end{equation}
+где для диапазона 1500--2000~МГц $A=46{,}3$, $B=33{,}9$ (табл.~2.1); $f$ в МГц, $d$ в~км. Поправка на высоту антенны терминала для городской местности (формула 2.5):
+\begin{equation}
+    a(h_\text{ms}) = 3{,}2\bigl(\lg(11{,}75\,h_\text{ms})\bigr)^2 - 4{,}97,
+    \label{eq:ahms}
+\end{equation}
+$L_\text{clutter}=0$ для местности U; наклон кривой $s$ (формула 2.7):
+\begin{equation}
+    s = \begin{cases}
+    44{,}9 - 6{,}55\lg f, & d \ge 1\ \text{км},\\[2pt]
+    \dfrac{47{,}88 + 13{,}9\lg f - 13{,}9\lg h_\text{BS}}{\lg 50}, & d < 1\ \text{км}.
+    \end{cases}
+    \label{eq:slope}
+\end{equation}
+
+\section{Радиус соты и площадь сайта}
+
+Радиус действия соты в каждом канале --- расстояние, на котором потери по выбранной модели достигают MAPL: $\text{PL}(d)=\text{MAPL}$. Итоговый радиус соты берут по меньшему из $d_\text{UL}$ и $d_\text{DL}$. Площадь, обслуживаемая одной трёхсекторной БС (рис.~2.7):
+\begin{equation}
+    S_\text{сайт} = 1{,}95\,R^2.
+    \label{eq:sitearea}
+\end{equation}
+Число базовых станций для покрытия территории $S$: $N_\text{БС}=\lceil S/S_\text{сайт}\rceil$.
+
+% ======================= 3. ИСХОДНЫЕ ДАННЫЕ =======================
+\chapter{Исходные данные}
+
+Расчёт радиопокрытия сети LTE выполняется в диапазоне 1{,}8~ГГц. Недостающие для модели COST~231 Hata величины (высота подвеса антенны, высота антенны терминала, тип местности) приняты типовыми --- см. примечание к табл.~\ref{tab:input}.
+
+\begin{table}[H]
+\caption{Исходные данные расчёта радиопокрытия}
+\label{tab:input}
+\centering
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Параметр} & \textbf{Обозначение} & \textbf{Значение} \\ \hline
+Мощность передатчика БС & TxPowerBS & 46 дБм \\ \hline
+Мощность передатчика UE & TxPowerUE & 24 дБм \\ \hline
+Усиление антенны БС & AntGainBS & 21 дБи \\ \hline
+Число секторов на БС & $N_\text{сект}$ & 3 \\ \hline
+Выигрыш MIMO 2$\times$2 & MIMOGain & 3 дБ \\ \hline
+Запас на проникновение & PenetrationM & 15 дБ \\ \hline
+Запас на интерференцию & IM & 1 дБ \\ \hline
+Потери фидерного тракта & FeederLoss & 2{,}9 дБ \\ \hline
+Диапазон частот & $f$ & 1{,}8 ГГц (1800 МГц) \\ \hline
+Полоса UL / DL (FDD) & BW & 10 / 20 МГц \\ \hline
+Коэфф. шума BS / UE & NF & 2{,}4 / 6{,}0 дБ \\ \hline
+Требуемое SINR DL / UL & SINR & 2 / 4 дБ \\ \hline
+Модель макросот & --- & COST 231 Hata (тип U) \\ \hline
+Модель микро/фемтосот & --- & UMiNLOS \\ \hline
+Площадь под макросоты & $S_\text{макро}$ & 100 км$^2$ \\ \hline
+Площадь под микро/фемтосоты & $S_\text{микро}$ & 4 км$^2$ \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Примечание (допущения).} FeederLoss для БС «с фидерами» = 2 (фидер) + 0{,}4 (МШУ) + 0{,}5 (джампер) = 2{,}9~дБ по тексту методических указаний. Для COST~231 Hata приняты $h_\text{BS}=30$~м (рабочий диапазон модели 30--200~м), $h_\text{ms}=1{,}5$~м (1--10~м) и городская местность U.
+
+% ======================= 4. ЭТАПЫ ВЫПОЛНЕНИЯ РАБОТЫ =======================
+\chapter{Этапы выполнения работы}
+
+\subsection*{Задание 1. Бюджет восходящего канала (UL)}
+В UL сигнал принимает базовая станция, поэтому чувствительность считается по $\text{NF}_\text{BS}$ и $\text{SINR}_\text{UL}$ в полосе 10~МГц. Подстановка \eqref{eq:thermal}, \eqref{eq:rxsens}, \eqref{eq:mapl-ul}:
+\begin{align}
+    N_\text{th}^\text{UL} &= -174 + 10\lg(10\cdot10^6) = -104{,}00\ \text{дБм},\\
+    \text{RxSens}_\text{BS} &= 2{,}4 + (-104{,}00) + 4 = -97{,}60\ \text{дБм},\\
+    \text{MAPL}_\text{UL} &= 24 - 2{,}9 + 21 + 3 - 1 - 15 - (-97{,}60) = \mathbf{126{,}70\ \text{дБ}}.
+\end{align}
+
+\subsection*{Задание 2. Бюджет нисходящего канала (DL)}
+В DL сигнал принимает терминал UE ($\text{NF}_\text{UE}$, $\text{SINR}_\text{DL}$, полоса 20~МГц):
+\begin{align}
+    N_\text{th}^\text{DL} &= -174 + 10\lg(20\cdot10^6) = -100{,}99\ \text{дБм},\\
+    \text{RxSens}_\text{UE} &= 6{,}0 + (-100{,}99) + 2 = -92{,}99\ \text{дБм},\\
+    \text{MAPL}_\text{DL} &= 46 - 2{,}9 + 21 + 3 - 1 - 15 - (-92{,}99) = \mathbf{144{,}09\ \text{дБ}}.
+\end{align}
+
+\subsection*{Задание 3. Модели распространения и их выбор}
+При $f=1800$~МГц параметры COST~231 Hata равны $A=46{,}3$, $B=33{,}9$, $a(h_\text{ms})=-0{,}001$, $L_\text{clutter}=0$. На рис.~\ref{fig:indoor} сопоставлены потери в помещении по UMiNLOS и эталонной FSM, на рис.~\ref{fig:cmp} --- все три модели на одном графике.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3_indoor_models.png}
+    \caption{Потери сигнала в помещении: модель UMiNLOS против свободного пространства (FSM), $f=1{,}8$~ГГц}
+    \label{fig:indoor}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3_models_comparison.png}
+    \caption{Сравнение моделей распространения FSM, UMiNLOS и COST 231 Hata}
+    \label{fig:cmp}
+\end{figure}
+
+\textbf{Выбор модели.} Для макросот (макропокрытие) применяется COST~231 Hata; для микро/фемтосот и помещений --- UMiNLOS; FSM служит эталоном сравнения.
+
+\subsection*{Задание 4. Радиусы сот, площадь сайта и число БС}
+Радиус найден как пересечение горизонти $\text{MAPL}_\text{UL}$, $\text{MAPL}_\text{DL}$ с кривой $\text{PL}(d)$ (графически) и аналитически из \eqref{eq:cost231}, \eqref{eq:uminlos}; результаты совпадают. Итоговый радиус --- меньший из $d_\text{UL}$ и $d_\text{DL}$, площадь сайта по \eqref{eq:sitearea}. Результаты сведены в табл.~\ref{tab:radius}, графика --- на рис.~\ref{fig:macro} и~\ref{fig:micro}.
+
+\begin{table}[H]
+\caption{Радиусы сот, площадь сайта и число базовых станций}
+\label{tab:radius}
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Сценарий} & \textbf{Модель} & $d_\text{DL}$ & $d_\text{UL}$ & $R$ & $S_\text{сайт}$ & $N_\text{БС}$ \\ \hline
+Макросоты, 100 км$^2$ & COST 231 & 2{,}152 км & 0{,}598 км & \textbf{0{,}598 км} & 0{,}697 км$^2$ & 143{,}4$\to$\textbf{144} \\ \hline
+Микро/фемтосоты, 4 км$^2$ & UMiNLOS & 1339 м & 450 м & \textbf{450 м} & 0{,}394 км$^2$ & 10{,}1$\to$\textbf{11} \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task4_radius_macro_cost231.png}
+    \caption{Радиус макросоты: пересечение MAPL с кривой потерь COST 231 Hata (тип U)}
+    \label{fig:macro}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task4_radius_micro_uminos.png}
+    \caption{Радиус микро/фемтосоты: пересечение MAPL с кривой потерь UMiNLOS}
+    \label{fig:micro}
+\end{figure}
+
+В обоих сценариях покрытие ограничивает \textbf{восходящий канал}: малая мощность терминала (24~дБм против 46~дБм у БС) даёт меньший $\text{MAPL}_\text{UL}$, а значит и меньший радиус. Для 100~км$^2$ макросотов требуется $\approx$144~БС, для 4~км$^2$ микро/фемтосотов --- $\approx$11~БС.
+
+% ======================= 5. КОНТРОЛЬНЫЕ ВОПРОСЫ =======================
+\chapter{Контрольные вопросы}
+\begin{enumerate}
+    \item \textbf{Какие модели распространения сигналов используются для расчёта радиопокрытия?} Аналитическая модель распространения в свободном пространстве FSM/FSPM (формулы 2.1--2.2) --- базовая, учитывает только частоту и расстояние. Эмпирические модели: UMiNLOS (городская микросота/помещение, формула 2.3), Okumura--Hata и её модификация COST 231 Hata (макросоты, формулы 2.4--2.7), Walfish--Ikegami (макросота в городской grid-застройке, формулы 2.8--2.16), а также Knife-Edge, Hata и др.
+    \item \textbf{Какие основные составляющие бюджета UL и DL каналов?} Мощность передатчика (TxPowerBS для DL, TxPowerUE для UL), потери в антенно-фидерном тракте (FeederLoss), усиление антенны БС (AntGainBS), выигрыш MIMO (MIMOGain), максимально допустимые потери MAPL, запас на интерференцию (IM), запас на проникновение сквозь стены (PenetrationM) и чувствительность приёмника (RxSensUE для DL, RxSensBS для UL).
+    \item \textbf{Чем отличается чувствительность приёмника BS и UE?} Чувствительность считается по формуле 2.17: RxSens = NoiseFigure + ThermalNoise + RequiredSINR. Различаются коэффициент шума (у БС ниже --- 2,4 дБ, у UE выше --- 6,0 дБ), полоса приёма и требуемое SINR, зависящие от направления. В UL сигнал принимает БС (RxSensBS = $-97{,}60$~дБм), в DL --- терминал UE (RxSensUE = $-92{,}99$~дБм). Из-за более высокого шума приёмник UE менее чувствителен.
+    \item \textbf{Что такое тепловой шум и как он определяется?} Тепловой (джонсоновский) шум --- собственный шум резистивных элементов приёмника при температуре $T$. Плотность шума на 1~Гц при 20~$^\circ$C $\approx -174$~дБм/Гц. Уровень: ThermalNoise = $-174 + 10\lg(\text{BW[Гц]})$ (формула 2.18). Чем шире полоса приёма, тем выше шум и хуже чувствительность.
+    \item \textbf{Что ограничивает радиус соты в DL и UL?} Радиус --- расстояние, на котором потери PL(d) достигают MAPL выбранной модели. В DL его определяют мощность передатчика БС (46~дБм) и чувствительность UE; в UL --- малая мощность терминала (24~дБм) и чувствительность БС. Итоговый радиус берут по меньшему из $d_\text{UL}$ и $d_\text{DL}$: в обоих сценариях ограничивает восходящий канал (маломощный терминал).
+    \item \textbf{Из чего состоят потери в антенно-фидерном тракте БС?} Потери в фидере ($\approx 2$~дБ), потери в малошумящем усилителе МШУ ($\approx 0{,}4$~дБ) и потери в соединительном джампере до антенны ($\approx 0{,}5$~дБ). Если БС развёрнута без фидера (приёмо-передатчик рядом с антенной), учитывают только потери джампера 0,5~дБ.
+\end{enumerate}
+
+% ======================= 6. ЗАКЛЮЧЕНИЕ =======================
+\chapter{Заключение}
+В ходе выполнения практической работы рассчитаны бюджеты каналов и выполнено проектирование радиопокрытия сети LTE в диапазоне 1{,}8~ГГц.
+\begin{enumerate}
+    \item Рассчитаны бюджеты каналов: $\text{MAPL}_\text{UL}=126{,}70$~дБ, $\text{MAPL}_\text{DL}=144{,}09$~дБ. Чувствительность приёмника БС ($-97{,}60$~дБм) выше чувствительности терминала UE ($-92{,}99$~дБм) из-за меньшего коэффициента шума.
+    \item Построены кривые потерь по моделям FSM, UMiNLOS и COST~231 Hata; для макросот выбрана модель COST~231 Hata, для микро/фемтосот и помещений --- UMiNLOS, FSM служит эталоном сравнения.
+    \item Для макросот радиус соты ограничен восходящим каналом и составляет 0{,}598~км, что требует $\approx$144 базовых станций на 100~км$^2$; для микро/фемтосот радиус 450~м и $\approx$11 станций на 4~км$^2$.
+    \item Во всех сценариях покрытие определяет более «слабый» восходящий канал из-за малой мощности терминала пользователя, что согласуется с теорией проектирования радиопокрытия~\cite{drozdova2018lte}.
+\end{enumerate}
+
+\vspace{2em}
+\begin{center}
+\textbf{Репозиторий с кодом:}\\[6pt]
+\url{https://github.com/saliyvlad/OSMS/tree/2-practice}\\[10pt]
+\includegraphics[width=0.4\textwidth]{qr_repo.png}
+\end{center}
+
+\printbibliography[title=Список использованных источников]
+
+\end{document}

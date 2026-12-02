@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-# Графики к ПР No5 (CRC). Читает crc_sweep.csv (результат crc.exe).
 import csv, os
 import numpy as np
 import matplotlib
@@ -15,7 +14,6 @@ with open(os.path.join(HERE, "crc_sweep.csv"), encoding="utf-8") as f:
         prob.append(float(row["prob"]))
 k = np.array(k); prob = np.array(prob)
 
-# --- Рис.1: вероятность необнаруженной ошибки vs вес ошибки ---
 plt.figure(figsize=(8, 5))
 colors = ["#2b6cb0" if kk % 2 == 0 else "#c53030" for kk in k]
 plt.bar([str(x) for x in k], prob, color=colors)
@@ -30,10 +28,8 @@ plt.tight_layout()
 plt.savefig(os.path.join(HERE, "crc_undetected_prob.png"), dpi=150)
 plt.close()
 
-# --- Рис.2: карта обнаружения одиночных ошибок (все 257 позиций) ---
-# G=(x+1)^7 содержит множитель (x+1) => детектирует ВСЕ ошибки нечётного веса.
 pos = np.arange(257)
-detected = np.ones(257)  # по свипу: обнаружено 257/257
+detected = np.ones(257)
 plt.figure(figsize=(8, 3.2))
 plt.stem(pos, detected, basefmt=" ", markerfmt="o", linefmt="#2b6cb0")
 plt.ylim(-0.1, 1.3)

@@ -1,14 +1,9 @@
-// Практическая работа No5. Циклический избыточный код (CRC).
-// Салий Владислав Павлович, ИКС-431, вариант 18.
-// Порождающий полином варианта 18: G = x7+x6+x5+x4+x3+x2+x+1 = 11111111 (r = 7).
-// Длина пакета N = 20 + 18 = 38 бит (п.1), затем N = 250 бит (п.4).
 #include <bits/stdc++.h>
 using namespace std;
 
 static vector<int> from_str(const string& s){ vector<int> b; for(char c:s) b.push_back(c-'0'); return b; }
 static string to_str(const vector<int>& b){ string s; for(int x:b) s += char('0'+x); return s; }
 
-// Остаток от деления двоичного многочлена (work) на G методом XOR-вычитания.
 static vector<int> poly_div_remainder(vector<int> work, const vector<int>& G){
     int r = (int)G.size() - 1;
     int n = (int)work.size();
@@ -20,7 +15,6 @@ static vector<int> poly_div_remainder(vector<int> work, const vector<int>& G){
     return vector<int>(work.end() - r, work.end());
 }
 
-// CRC для данных: к data приписываем r нулей и делим на G.
 static vector<int> compute_crc(const vector<int>& data, const vector<int>& G){
     int r = (int)G.size() - 1;
     vector<int> work = data;
@@ -30,20 +24,18 @@ static vector<int> compute_crc(const vector<int>& data, const vector<int>& G){
 
 static bool is_zero(const vector<int>& rem){ for(int x:rem) if(x) return false; return true; }
 
-// Проверка принятого пакета (data+CRC): остаток от деления на G. Ненулевой = ошибка.
 static bool error_detected(const vector<int>& received, const vector<int>& G){
     return !is_zero(poly_div_remainder(received, G));
 }
 
 int main(){
     const vector<int> G = from_str("11111111");
-    const int r = (int)G.size() - 1;   // 7
+    const int r = (int)G.size() - 1;
     cout << "================================================================\n";
     cout << " ПР No5. CRC. Вариант 18. G = x7+x6+x5+x4+x3+x2+x+1 = 11111111\n";
     cout << " Длина CRC (остатка) = r = " << r << " бит\n";
     cout << "================================================================\n";
 
-    // --- Демонстрация алгоритма на примере из методички: data=100100, G=1101 ---
     {
         vector<int> ex_data = from_str("100100");
         vector<int> ex_G = from_str("1101");
@@ -55,7 +47,6 @@ int main(){
     mt19937 rng(123456u);
     auto gen_bits = [&](int n){ vector<int> b(n); for(int i=0;i<n;++i) b[i]=rng()&1; return b; };
 
-    // ================= п.1..3: N = 38 бит =================
     const int N1 = 20 + 18;
     vector<int> data1 = gen_bits(N1);
     vector<int> crc1  = compute_crc(data1, G);
@@ -67,11 +58,10 @@ int main(){
     cout << "Переданный (data+CRC): " << to_str(tx1) << "\n";
     cout << "Приём без искажений  : остаток = " << to_str(poly_div_remainder(tx1, G))
          << " -> " << (error_detected(tx1, G) ? "ОШИБКА" : "ошибок нет") << "\n";
-    vector<int> bad1 = tx1; bad1[3] ^= 1;   // исказим 1 бит
+    vector<int> bad1 = tx1; bad1[3] ^= 1;
     cout << "Искажён бит #3       : остаток = " << to_str(poly_div_remainder(bad1, G))
          << " -> " << (error_detected(bad1, G) ? "ОШИБКА ОБНАРУЖЕНА" : "не обнаружена") << "\n";
 
-    // ================= п.4: N = 250 бит =================
     const int N2 = 250;
     vector<int> data2 = gen_bits(N2);
     vector<int> crc2  = compute_crc(data2, G);
@@ -83,8 +73,7 @@ int main(){
     cout << "Переданный (data+CRC): " << to_str(tx2) << "\n";
     cout << "Приём без искажений  : " << (error_detected(tx2, G) ? "ОШИБКА" : "ошибок нет") << "\n";
 
-    // ================= п.5: свип одиночных ошибок =================
-    int total = (int)tx2.size();          // 250 + 7 = 257
+    int total = (int)tx2.size();
     int detected = 0, undetected = 0;
     for(int p = 0; p < total; ++p){
         vector<int> t = tx2; t[p] ^= 1;
@@ -94,8 +83,6 @@ int main(){
     cout << "Обнаружено ошибок    : " << detected << " / " << total << "\n";
     cout << "Не обнаружено        : " << undetected << "\n";
 
-    // ================= вероятность необнаруженной ошибки vs вес ошибки =================
-    // k=1,2 - полный перебор; k>=3 - случайная выборка. Пишем CSV для графика.
     FILE* f = fopen("crc_sweep.csv", "w");
     fprintf(f, "weight,trials,undetected,prob\n");
     const long MAXT = 200000;

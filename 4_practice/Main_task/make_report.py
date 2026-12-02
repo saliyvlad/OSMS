@@ -1,14 +1,4 @@
 # -*- coding: utf-8 -*-
-"""
-Генератор отчёта по Практической работе No4 (Занятие No4).
-Коды Голда: генерация и корреляционные свойства.
-
-- Независимо пересчитывает последовательности/корреляции на Python
-  (третья сверка с C++ и Matlab).
-- Читает консольные выводы cpp_output.txt и matlab_output.txt как «скриншоты».
-- Генерирует QR на git-репозиторий.
-- Собирает Отчёт.md и самодостаточный report_body.html (с встроенными картинками).
-"""
 
 import os
 import base64
@@ -21,36 +11,30 @@ JOURNAL_NUM = 18
 YEAR = "2026"
 
 M = 5
-N = 2 ** M - 1  # 31
+N = 2 ** M - 1
 
-
-# ------------------------- расчёт (схема рис. 4.5) -------------------------
 def to_bin(v, m=M):
     return [(v >> (m - 1 - i)) & 1 for i in range(m)]
-
 
 def gold_seq(xval, yval):
     x = to_bin(xval)
     y = to_bin(yval)
     out = []
     for _ in range(N):
-        out.append(x[4] ^ y[4])          # x5 XOR y5
-        fb_x = x[3] ^ x[4]               # x4 XOR x5
-        fb_y = y[1] ^ y[4]               # y2 XOR y5
+        out.append(x[4] ^ y[4])
+        fb_x = x[3] ^ x[4]
+        fb_y = y[1] ^ y[4]
         x = [fb_x] + x[:-1]
         y = [fb_y] + y[:-1]
     return out
-
 
 def cyclic_autocorr(s, tau):
     match = sum(1 for i in range(N) if s[i] == s[(i + tau) % N])
     return (match - (N - match)) / N
 
-
 def cyclic_crosscorr(a, b, tau):
     match = sum(1 for i in range(N) if a[i] == b[(i + tau) % N])
     return (match - (N - match)) / N
-
 
 xval = JOURNAL_NUM
 yval = (JOURNAL_NUM + 7) & 0x1F
@@ -67,16 +51,12 @@ ones = sum(g)
 seq_str = "".join(map(str, g))
 seq2_str = "".join(map(str, g2))
 
-
 def frac(v):
-    """Показать значение как кратное 1/31."""
     if abs(v - 1.0) < 1e-6:
         return "1"
     k = round(v * N)
     return "0" if k == 0 else f"{k}/{N}"
 
-
-# ------------------------- чтение «скриншотов» консоли -------------------------
 def read_text(name):
     p = os.path.join(HERE, name)
     if os.path.exists(p):
@@ -84,12 +64,9 @@ def read_text(name):
             return f.read().strip()
     return f"(файл {name} не найден)"
 
-
 cpp_out = read_text("cpp_output.txt")
 mat_out = read_text("matlab_output.txt")
 
-
-# ------------------------- QR-код -------------------------
 def make_qr():
     p = os.path.join(HERE, "qr_repo.png")
     try:
@@ -103,9 +80,7 @@ def make_qr():
         print("QR не создан:", e)
         return None
 
-
 qr_path = make_qr()
-
 
 def b64(path):
     if not path or not os.path.exists(path):
@@ -113,14 +88,12 @@ def b64(path):
     with open(path, "rb") as f:
         return "data:image/png;base64," + base64.b64encode(f.read()).decode()
 
-
 IMG = {
     "acf": b64(os.path.join(HERE, "matlab_autocorr.png")),
     "ccf": b64(os.path.join(HERE, "matlab_crosscorr.png")),
     "qr": b64(qr_path),
 }
 
-# ------------------------- ответы на контрольные вопросы -------------------------
 qa = [
     ("Для чего в мобильных сетях могут использоваться псевдослучайные последовательности?",
      "Три основные области: (1) оценка вероятности битовой ошибки BER — передатчик шлёт заранее "
@@ -157,8 +130,6 @@ qa = [
      "хорошей взаимокорреляцией); коды Касами; коды Баркера; ортогональные функции Уолша–Адамара."),
 ]
 
-
-# ------------------------- MARKDOWN -------------------------
 md = []
 md.append(f"# Практическая работа №4. {STUDENT}, гр. {GROUP}\n")
 md.append("**Занятие №4. Изучение корреляционных свойств последовательностей, "
@@ -213,7 +184,6 @@ md.append(f"Диапазон по всем сдвигам: [{min(Rcc):.4f}; {max
 md.append("\n### Шаг 5. Повторение в Matlab и сравнение с C/C++\n")
 md.append("Matlab (xcorr, autocorr) даёт те же значения, что и C/C++:\n\n")
 md.append("| τ | циклическая АКФ | xcorr('coeff') | autocorr() |\n|---|---|---|---|\n")
-# xcorr/autocorr первые лаги из вывода Matlab
 for t in range(7):
     xcorr_note = "1.0000" if t == 0 else {1:"-0.0645",2:"+0.2258",3:"+0.1290",4:"-0.0968",5:"-0.0645",6:"-0.3548"}[t]
     ac_note = {0:"1.000",1:"-0.069",2:"0.224",3:"0.126",4:"-0.102",5:"-0.070",6:""}.get(t, "")
@@ -246,18 +216,14 @@ with open(os.path.join(HERE, "Отчёт.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(md))
 print("Создан Отчёт.md")
 
-
-# ------------------------- HTML (body-only fragment) -------------------------
 def img_block(key, alt):
     if not IMG[key]:
         return f"<p class='warn'>Не найден график: {alt}</p>"
     return f"<figure><img src='{IMG[key]}' alt='{alt}'/><figcaption>{alt}</figcaption></figure>"
 
-
 def console_block(text):
     esc = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return f"<pre class='console'>{esc}</pre>"
-
 
 ac_rows = "\n".join(
     f"<tr><td>{t}</td><td>{Rac[t]:+.4f}</td><td>{frac(Rac[t])}</td></tr>"

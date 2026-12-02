@@ -1,0 +1,26 @@
+# Артефакты сборки LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Временные рендеры для проверки
+_p*.png
+_v*.png
+build*.log
+b5.log
+
+# Скомпилированный бинарь (код .cpp в репозитории)
+*.exe
+
+# Служебное
+.DS_Store
+Thumbs.db

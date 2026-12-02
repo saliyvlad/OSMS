@@ -1,0 +1,296 @@
+% !TEX program = xelatex
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\pagestyle{plain}
+\parindent=1.25cm
+\usepackage{indentfirst}
+
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true,forceheadingpunctuation=false]{russian}
+\setotherlanguages{english}
+
+\IfFontExistsTF{Times New Roman}
+{\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]}
+{\setmainfont[Script=Cyrillic]{FreeSerif}}
+
+\IfFontExistsTF{Courier New}
+{\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]}
+{\setmonofont[Script=Cyrillic]{FreeMono}}
+
+\IfFontExistsTF{Arial}
+{\setsansfont{Arial}
+\newfontfamily\cyrillicfontsf{Arial}[Script=Cyrillic]}
+{\setsansfont[Script=Cyrillic]{FreeSans}}
+
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\raggedright}
+\setbeforesecskip{20pt} \setaftersecskip{20pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{20pt} \setaftersubsecskip{20pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+\addto\captionsrussian{\renewcommand\contentsname{Оглавление}}
+\setrmarg{2.55em plus1fil}
+\renewcommand{\aftertoctitle}{\afterchaptertitle \vspace{-\cftbeforechapterskip}}
+\renewcommand*{\cftchapternumwidth}{1.5em}
+\renewcommand*{\cftchapterfont}{\normalfont}
+\renewcommand*{\cftchapterpagefont}{\normalfont}
+\renewcommand*{\cftchapterdotsep}{\cftdotsep}
+\renewcommand*{\cftdotsep}{1}
+\renewcommand*{\cftchapterleader}{\cftdotfill{\cftchapterdotsep}}
+\maxtocdepth{chapter}
+
+\tolerance 1414
+\hbadness 1414
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\vfuzz \hfuzz
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=4991
+
+\makeatletter
+    \def\russian@Alph#1{\ifcase#1\or
+       А\or Б\or В\or Г\or Д\or Е\or Ж\or
+       И\or К\or Л\or М\or Н\or
+       П\or Р\or С\or Т\or У\or Ф\or Х\or
+       Ц\or Ш\or Щ\or Э\or Ю\or Я\else\xpg@ill@value{#1}{russian@Alph}\fi}
+    \def\russian@alph#1{\ifcase#1\or
+       а\or б\or в\or г\or д\or е\or ж\or
+       и\or к\or л\or м\or н\or
+       п\or р\or с\or т\or у\or ф\or х\or
+       ц\or ш\or щ\or э\or ю\or я\else\xpg@ill@value{#1}{russian@alph}\fi}
+\makeatother
+
+\usepackage{graphicx, caption, subcaption}
+\graphicspath{{images/}}
+\captionsetup[figure]{font=small, width=\textwidth, name=Рисунок, justification=centering}
+\captionsetup[subfigure]{font=small}
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=justified}
+\captiondelim{ — }
+\setkeys{Gin}{width=\textwidth}
+\renewcommand{\thesubfigure}{\asbuk{subfigure}}
+\usepackage[section]{placeins}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linktoc=all, linktocpage=true, linkcolor=red, citecolor=red}
+
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{--}}
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\labelenumiii}{\arabic{enumiii})}
+\setlist{noitemsep, leftmargin=*}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{leftmargin=\parindent}
+\setlist[3]{leftmargin=\parindent}
+
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\counterwithout{table}{chapter}
+
+\usepackage{csquotes}
+\usepackage[%
+backend=biber, bibencoding=utf8, sorting=none, style=gost-numeric,
+language=auto, autolang=other, sortcites=true, movenames=false,
+maxnames=5, minnames=3, doi=false, isbn=false,
+]{biblatex}[2016-09-17]
+\DeclareDelimFormat{bibinitdelim}{}
+\addbibresource{bibl_osms.bib}
+
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+        \step[fieldsource=title, match=\regexp{^\P{Cyrillic}*\p{Cyrillic}.*}, final]
+        \step[fieldset=langid, fieldvalue={russian}]
+    }
+    \map{
+        \step[fieldset=langid, fieldvalue={english}]
+    }
+  }
+}
+
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{longtable,ltcaption}
+\usepackage{multirow,makecell}
+\usepackage{booktabs}
+\usepackage{soulutf8}
+\usepackage{icomma}
+\usepackage{hyphenat}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fvextra}
+
+\begin{document}
+
+% ======================= ТИТУЛЬНЫЙ ЛИСТ (образец отчёта 1) =======================
+\thispagestyle{empty}
+\begin{center}
+    Федеральное государственное образовательное бюджетное \\ учреждение высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики» \\
+    (ФГОБУ ВО «СибГУТИ»)
+\end{center}
+
+\vfill
+
+\begin{center}
+    Основы систем мобильной связи \\
+    Лабораторная работа 5
+\end{center}
+
+\vfill
+
+\noindent\hfill Выполнил: Салий Владислав Павлович, ИКС-431
+
+\vspace{6pt}
+
+\noindent\hfill Вариант 18
+
+\vfill
+
+\begin{center}
+    Новосибирск 2026
+\end{center}
+
+\newpage
+\setcounter{page}{2}
+\OnehalfSpacing*
+
+\tableofcontents*
+\newpage
+
+% ======================= 1. ЦЕЛЬ РАБОТЫ =======================
+\chapter{Цель работы}
+Получить представление о том, как осуществляется проверка на наличие ошибок в пакетах с данными в современных системах связи (Error Detection) посредством использования циклического избыточного кода CRC (Cyclic Redundancy Check)~\cite{drozdova2018lte,osms_zanyatie5}.
+
+% ======================= 2. КРАТКИЕ ТЕОРЕТИЧЕСКИЕ СВЕДЕНИЯ =======================
+\chapter{Краткие теоретические сведения}
+
+CRC --- циклический избыточный код (контрольный код, контрольная сумма): добавочная порция избыточных бит, вычисляемых по заранее известному алгоритму на основе исходного передаваемого пакета данных и передаваемая вместе с ним по каналам связи (добавляется после информационных битов). Служит для контроля безошибочной передачи пакета~\cite{osms_zanyatie5}.
+
+Простыми словами, CRC --- это остаток от двоичного деления оригинального пакета данных на двоичное $n$-разрядное число, называемое порождающим полиномом $G$; длина остатка равна $n-1$ бит (степень полинома $r=n-1$). Для выполнения деления к концу последовательности данных приписывают $r$ нулей, затем делят «уголком»; основная операция --- исключающее ИЛИ (XOR):
+\begin{equation}
+    \text{CRC} = \bigl(\text{data}\cdot 2^{r}\bigr) \bmod G.
+    \label{eq:crc}
+\end{equation}
+
+Порождающий полином записывают в виде многочлена от $x$, где каждый разряд делителя --- коэффициент:
+\begin{equation}
+    G(x) = x^{r} + \dots + x^{2} + x + 1.
+\end{equation}
+Например, делитель $1101$ соответствует $G=x^{3}+x^{2}+1$.
+
+На стороне передатчика вычисляют CRC по~\eqref{eq:crc} и приписывают остаток к данным; полученная последовательность (data+CRC) передаётся в канал. На стороне приёмника с принятым пакетом (data+CRC) выполняют ровно такую же процедуру --- деление на $G$. Если остаток нулевой --- пакет передан без ошибок; ненулевой остаток --- зафиксирован факт наличия ошибки~\cite{osms_zanyatie5}.
+
+% ======================= 3. ИСХОДНЫЕ ДАННЫЕ =======================
+\chapter{Исходные данные}
+
+Вариант (порядковый номер в журнале) задаёт порождающий полином по табл.~5.1 методических указаний. Исходные данные сведены в табл.~\ref{tab:input5}.
+
+\begin{table}[H]
+\caption{Исходные данные расчёта CRC (вариант 18)}
+\label{tab:input5}
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Параметр} & \textbf{Значение} \\ \hline
+Порождающий полином $G$ (табл.~5.1, вар.~18) & $x^7+x^6+x^5+x^4+x^3+x^2+x+1$ \\ \hline
+$G$ в двоичном виде & $11111111$ (8 разрядов) \\ \hline
+Степень полинома / длина $r$ & 7 бит \\ \hline
+Длина пакета (п.1) $N=20+\text{№}$ & $20+18=38$ бит \\ \hline
+Длина пакета (п.4) & 250 бит \\ \hline
+Язык программы (п.1) & C/C++ \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Примечание.} Порождающий полином данного варианта $G=11111111_2=x^7+\dots+1$ над полем GF(2) разлагается как $G=(x+1)^7$, то есть содержит множитель $(x+1)$. Из этого следует важное свойство: код обнаруживает \emph{все} ошибки нечётного веса (в том числе однократные), а вероятность необнаружения ошибки чётного веса убывает с ростом~\cite{drozdova2018lte}.
+
+% ======================= 4. ЭТАПЫ ВЫПОЛНЕНИЯ РАБОТЫ =======================
+\chapter{Этапы выполнения работы}
+
+Программа реализована на C++ (\texttt{crc.cpp}, компилятор g++, стандарт C++17). Реализованы двоичное деление «уголком» (XOR): функция \texttt{compute\_crc} приписывает $r$ нулей к данным и возвращает остаток (CRC), функция \texttt{error\_detected} делит принятый пакет data+CRC на $G$ и сообщает об ошибке при ненулевом остатке.
+
+\subsection*{Задание 1--3. Пакет $N=38$ бит: вычисление CRC и проверка}
+Сгенерирован пакет из 38 бит, вычислен CRC (7 бит), сформирован переданный блок data+CRC. Проверены два случая --- без искажений и с искажённым 3-м битом. Результат без искажений: остаток $0000000$ (ошибок нет); при искажении бита остаток ненулевой --- ошибка обнаружена.
+
+\subsection*{Задание 4. Пакет $N=250$ бит}
+Процедура п.1--3 повторена для пакета из 250 бит.
+
+\subsection*{Задание 5. Обнаружение одиночных ошибок и вероятность необнаружения}
+Выполнен цикл из $250+7=257$ итераций, в котором поочерёдно искажался один бит. Одиночные ошибки обнаружены 257/257 (100\%). Оценена вероятность необнаружения для весов $k=1\dots8$ (для $k=1,2$ --- полный перебор, для $k\ge3$ --- случайная выборка $2\cdot10^{5}$ испытаний). Результаты сведены в табл.~\ref{tab:res5} и на рис.~\ref{fig:undetected}.
+
+\begin{table}[H]
+\caption{Вероятность необнаружения ошибки по её весу $k$}
+\label{tab:res5}
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Вес $k$} & \textbf{Испытаний} & \textbf{Необнаружено} & \textbf{$P_\text{необн}$} \\ \hline
+1 & 257 & 0 & 0.000000 \\ \hline
+2 & 32896 & 4000 & 0.121595 \\ \hline
+3 & 200000 & 0 & 0.000000 \\ \hline
+4 & 200000 & 8528 & 0.042640 \\ \hline
+5 & 200000 & 0 & 0.000000 \\ \hline
+6 & 200000 & 4533 & 0.022665 \\ \hline
+7 & 200000 & 0 & 0.000000 \\ \hline
+8 & 200000 & 3565 & 0.017825 \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Скриншот консоли (фрагмент вывода программы):}
+\VerbatimInput[fontsize=\scriptsize, frame=single, breaklines=true]{crc_output.txt}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{crc_singlebit_detect.png}
+    \caption{Обнаружение одиночных ошибок пакетом из 257 бит: 257/257 (100\%)}
+    \label{fig:singlebit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{crc_undetected_prob.png}
+    \caption{Вероятность необнаружения ошибки по её весу $k$. Нечётные веса (красные) дают 0 вследствие множителя $(x+1)$ в $G$; чётные веса убывают к $\approx 2^{-7}$}
+    \label{fig:undetected}
+\end{figure}
+
+\textbf{Промежуточный вывод.} Реализованный CRC корректно вычисляет контрольную сумму и обнаруживает ошибки: однократные --- гарантированно (свойство полинома с множителем $(x+1)$), вероятность необнаружения для чётных весов убывает с ростом числа искажённых бит, что подтверждают графики.
+
+% ======================= 5. КОНТРОЛЬНЫЕ ВОПРОСЫ =======================
+\chapter{Контрольные вопросы}
+\begin{enumerate}
+    \item \textbf{Для чего в мобильных сетях используются CRC-проверки?} Для контроля целостности передаваемых по радиоканалу пакетов данных: к каждому пакету передатчик добавляет вычисленную CRC-последовательность; приёмник пересчитывает её и по ненулевому остатку фиксирует ошибку, отбрасывая испорченный кадр и запрашивая повторную передачу (ARQ/HARQ), что обеспечивает надёжность на канальном уровне (L1/L2) в LTE~\cite{drozdova2018lte}.
+    \item \textbf{Что такое порождающий полином?} Это двоичное число (многочлен над GF(2)), на которое делением «уголком» (операция XOR) получают контрольную CRC-сумму. Его степень $r$ задаёт длину CRC (число контрольных бит). Например, $G=x^7+x^6+x^5+x^4+x^3+x^2+x+1=11111111_2$ для варианта 18. Свойства полинома (наличие множителя $(x+1)$, примитивность и т.\,п.) задают обнаруживающую/детектирующую способность кода.
+    \item \textbf{Как вычислить CRC для пакета с данными?} К хвосту пакета приписывают $r$ нулей ($r$ --- степень $G$), затем выполняют двоичное деление полученной последовательности на $G$ методом XOR; $r$ бит остатка и есть CRC. Для проверки на приёмнике пакет (data+CRC) делят на $G$: нулевой остаток --- ошибка не обнаружена, ненулевой --- обнаружена.
+\end{enumerate}
+
+% ======================= 6. ЗАКЛЮЧЕНИЕ =======================
+\chapter{Заключение}
+В ходе работы изучен и программно реализован (на C/C++) циклический избыточный код CRC для варианта 18 с порождающим полиномом $G=x^7+x^6+x^5+x^4+x^3+x^2+x+1=11111111_2$ (длина контрольной суммы 7 бит).
+\begin{enumerate}
+    \item Вычислены и проверены CRC для пакетов длиной $N=38$ и $N=250$ бит; на приёмнике корректно обнаруживается ошибка при искажении бита.
+    \item Свип по 257 позициям показал 100\%-е обнаружение однократных ошибок, что объясняется наличием множителя $(x+1)$ у полинома $G=(x+1)^7$.
+    \item Построена зависимость вероятности необнаружения ошибки от её веса: для нечётных весов она равна нулю, для чётных --- убывает к $\approx 2^{-7}$.
+\end{enumerate}
+
+\vspace{2em}
+\begin{center}
+\textbf{Репозиторий с кодом:}\\[6pt]
+\url{https://github.com/saliyvlad/OSMS/tree/5-practice}\\[10pt]
+\includegraphics[width=0.4\textwidth]{qr_repo5.png}
+\end{center}
+
+\printbibliography[title=Список использованных источников]
+
+\end{document}

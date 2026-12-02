@@ -1,0 +1,291 @@
+% !TEX program = xelatex
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\pagestyle{plain}
+\parindent=1.25cm
+\usepackage{indentfirst}
+
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true,forceheadingpunctuation=false]{russian}
+\setotherlanguages{english}
+
+\IfFontExistsTF{Times New Roman}
+{\setmainfont{Times New Roman}
+\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]}
+{\setmainfont[Script=Cyrillic]{FreeSerif}}
+
+\IfFontExistsTF{Courier New}
+{\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]}
+{\setmonofont[Script=Cyrillic]{FreeMono}}
+
+\IfFontExistsTF{Arial}
+{\setsansfont{Arial}
+\newfontfamily\cyrillicfontsf{Arial}[Script=Cyrillic]}
+{\setsansfont[Script=Cyrillic]{FreeSans}}
+
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\raggedright}
+\setbeforesecskip{20pt} \setaftersecskip{20pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{20pt} \setaftersubsecskip{20pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+\addto\captionsrussian{\renewcommand\contentsname{Оглавление}}
+\setrmarg{2.55em plus1fil}
+\renewcommand{\aftertoctitle}{\afterchaptertitle \vspace{-\cftbeforechapterskip}}
+\renewcommand*{\cftchapternumwidth}{1.5em}
+\renewcommand*{\cftchapterfont}{\normalfont}
+\renewcommand*{\cftchapterpagefont}{\normalfont}
+\renewcommand*{\cftchapterdotsep}{\cftdotsep}
+\renewcommand*{\cftdotsep}{1}
+\renewcommand*{\cftchapterleader}{\cftdotfill{\cftchapterdotsep}}
+\maxtocdepth{chapter}
+
+\tolerance 1414
+\hbadness 1414
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\vfuzz \hfuzz
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=4991
+
+\makeatletter
+    \def\russian@Alph#1{\ifcase#1\or
+       А\or Б\or В\or Г\or Д\or Е\or Ж\or
+       И\or К\or Л\or М\or Н\or
+       П\or Р\or С\or Т\or У\or Ф\or Х\or
+       Ц\or Ш\or Щ\or Э\or Ю\or Я\else\xpg@ill@value{#1}{russian@Alph}\fi}
+    \def\russian@alph#1{\ifcase#1\or
+       а\or б\or в\or г\or д\or е\or ж\or
+       и\or к\or л\or м\or н\or
+       п\or р\or с\or т\or у\or ф\or х\or
+       ц\or ш\or щ\or э\or ю\or я\else\xpg@ill@value{#1}{russian@alph}\fi}
+\makeatother
+
+\usepackage{graphicx, caption, subcaption}
+\graphicspath{{images/}}
+\captionsetup[figure]{font=small, width=\textwidth, name=Рисунок, justification=centering}
+\captionsetup[subfigure]{font=small}
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=justified}
+\captiondelim{ — }
+\setkeys{Gin}{width=\textwidth}
+\renewcommand{\thesubfigure}{\asbuk{subfigure}}
+\usepackage[section]{placeins}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linktoc=all, linktocpage=true, linkcolor=red, citecolor=red}
+
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{--}}
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\labelenumiii}{\arabic{enumiii})}
+\setlist{noitemsep, leftmargin=*}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{leftmargin=\parindent}
+\setlist[3]{leftmargin=\parindent}
+
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\counterwithout{table}{chapter}
+
+\usepackage{csquotes}
+\usepackage[%
+backend=biber, bibencoding=utf8, sorting=none, style=gost-numeric,
+language=auto, autolang=other, sortcites=true, movenames=false,
+maxnames=5, minnames=3, doi=false, isbn=false,
+]{biblatex}[2016/09/17]
+\DeclareDelimFormat{bibinitdelim}{}
+\addbibresource{bibl_osms.bib}
+
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+        \step[fieldsource=title, match=\regexp{^\P{Cyrillic}*\p{Cyrillic}.*}, final]
+        \step[fieldset=langid, fieldvalue={russian}]
+    }
+    \map{
+        \step[fieldset=langid, fieldvalue={english}]
+    }
+  }
+}
+
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{longtable,ltcaption}
+\usepackage{multirow,makecell}
+\usepackage{booktabs}
+\usepackage{soulutf8}
+\usepackage{icomma}
+\usepackage{hyphenat}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fvextra}
+
+\begin{document}
+
+% ======================= ТИТУЛЬНЫЙ ЛИСТ (образец отчёта 1) =======================
+\thispagestyle{empty}
+\begin{center}
+    Федеральное государственное образовательное бюджетное \\ учреждение высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики» \\
+    (ФГОБУ ВО «СибГУТИ»)
+\end{center}
+
+\vfill
+
+\begin{center}
+    Основы систем мобильной связи \\
+    Расчётно-графическая работа
+\end{center}
+
+\vfill
+
+\noindent\hfill Выполнил: Салий Владислав Павлович, ИКС-431
+
+\vspace{6pt}
+
+\noindent\hfill Вариант 18
+
+\vfill
+
+\begin{center}
+    Новосибирск 2026
+\end{center}
+
+\newpage
+\setcounter{page}{2}
+\OnehalfSpacing*
+
+\tableofcontents*
+\newpage
+
+% ======================= 1. ЦЕЛЬ РАБОТЫ =======================
+\chapter{Цель работы}
+Закрепить и структурировать знания, полученные при изучении дисциплины «Основы систем мобильной связи», путём построения сквозной имитационной модели цифрового канала передачи данных: кодирование текста, добавление помехоустойчивого контроля CRC, синхронизация последовательностью Голда, амплитудная модуляция, воздействие шума, корреляционный приём, демодуляция, проверка CRC и восстановление текста~\cite{osms_rgr}.
+
+% ======================= 2. КРАТКИЕ ТЕОРЕТИЧЕСКИЕ СВЕДЕНИЯ =======================
+\chapter{Краткие теоретические сведения}
+
+Работа объединяет методы из практических занятий №4 и №5 и средства цифровой обработки сигналов.
+
+\textbf{ASCII-кодирование.} Каждый символ текста представляется 8-битным кодом стандарта ASCII; последовательность символов длины $K$ даёт битовый поток длины $L=8K$~бит.
+
+\textbf{CRC.} К битовым данным приписывается контрольная сумма --- остаток двоичного деления (по модулю 2, операция XOR) данных с приписанными $r$ нулями на порождающий полином $G$; для варианта 18 $G=x^7+x^6+x^5+x^4+x^3+x^2+x+1=11111111_2=(x+1)^7$, длина CRC $r=7$~бит~\cite{osms_zanyatie5}.
+
+\textbf{Синхронизация кодом Голда.} Перед данными передаётся синхросигнал --- псевдослучайная последовательность Голда (работа №4), обладающая дельта-подобной автокорреляцией. Приёмник сворачивает принятый сигнал с локальной копией Голда и по пику корреляции определяет момент начала данных~\cite{osms_zanyatie5}.
+
+\textbf{Амплитудная модуляция и приём.} Каждый бит заменяется $N$ отсчётами уровня $0$ или $1$ (OOK/ASK). Через канал добавляется аддитивный белый гауссов шум с $\mu=0$ и СКО $\sigma$. Приём по $N$ отсчётам принимает решение о бите сравнением среднего с порогом $P$; далее проверяется CRC и выполняется ASCII-декодирование.
+
+% ======================= 3. ИСХОДНЫЕ ДАННЫЕ =======================
+\chapter{Исходные данные}
+
+\begin{table}[H]
+\caption{Исходные данные и параметры модели (вариант 18)}
+\label{tab:input_rgr}
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Параметр} & \textbf{Значение} \\ \hline
+Имя и фамилия (латиницей, п.1) & \texttt{Saliy Vladislav} (15 символов) \\ \hline
+Длина данных $L$ & $8\cdot 15=120$ бит \\ \hline
+Порождающий полином CRC $G$ & $11111111_2=(x+1)^7$ \\ \hline
+Длина CRC $M$ & $7$ бит \\ \hline
+Синхросигнал (код Голда, работа №4) & $1101010011011111100000010110101$ ($G=31$ бит) \\ \hline
+Отсчётов на бит $N$ & $8$ \\ \hline
+Частота дискретизации $f_s$ & $8000$ Гц \\ \hline
+СКО шума $\sigma$ & $0{,}20$ \\ \hline
+Сдвиг вставки сигнала & $100$ отсчётов \\ \hline
+Порог решения $P$ & $0{,}5$ \\ \hline
+Язык программы & Python (numpy/matplotlib) \\ \hline
+\end{tabular}
+\end{table}
+
+Полная переданная последовательность $[\text{Голд}\,|\,\text{данные}\,|\,\text{CRC}]$ содержит $31+120+7=158$ бит; после модуляции --- $N\cdot 158=1264$ отсчёта, помещённых в нулевой массив длины $2\cdot 1264=2528$ отсчётов.
+
+% ======================= 4. ЭТАПЫ ВЫПОЛНЕНИЯ РАБОТЫ =======================
+\chapter{Этапы выполнения работы}
+
+Модель реализована программой \texttt{rgr.py} (Python, numpy/matplotlib). Ниже приведены ключевые этапы п.1--13 задания~\cite{osms_rgr}.
+
+\subsection*{Пункты 1--4. Кодирование, CRC и синхронизация}
+Имя \texttt{Saliy Vladislav} закодировано ASCII в $120$ бит (первые биты \texttt{01010011\ldots} --- символ \texttt{S}). Вычислен CRC $=$\texttt{0011000} ($M=7$ бит), добавлен к данным. В начало поставлен синхросигнал --- код Голда работы №4 ($31$ бит). Итог --- $158$-битная последовательность на рис.~\ref{fig:fullseq}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{rgr_full_sequence.png}
+    \caption{Полная последовательность [Голд$\,|$данные$\,|$CRC] (п.2--4)}
+    \label{fig:fullseq}
+\end{figure}
+
+\subsection*{Пункты 5--7. Модуляция и зашумление}
+Каждый бит преобразован в $N=8$ отсчётов уровня $0/1$ (амплитудная модуляция), получен сигнал длиной $1264$ отсчёта (рис.~\ref{fig:bitsmod}). Сигнал вставлен в нулевой массив длины $2528$ со сдвигом $100$ (п.6), затем поэлементно сложен с гауссовым шумом $\mu=0$, $\sigma=0{,}2$ (п.7); зашумлённый принятый сигнал показан на рис.~\ref{fig:sync}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{rgr_bits_modulation.png}
+    \caption{ASCII-биты данных и амплитудно-модулированный сигнал (п.2, п.5)}
+    \label{fig:bitsmod}
+\end{figure}
+
+\subsection*{Пункты 8--12. Корреляционный приём и восстановление}
+Приёмник вычисляет корреляцию принятого сигнала с копией синхросигнала Голда; пик найден ровно на отсчёте $100$ (совпал с реальным сдвигом, ошибка $0$), лишние отсчёты отброшены (п.8, рис.~\ref{fig:sync}). Демодуляцией по $N$ отсчётам с порогом $P=0{,}5$ получено $158$ бит (п.9), удалён синхросигнал (п.10), контрольная проверка CRC дала нулевой остаток --- ошибок нет (п.11). После удаления CRC ASCII-декодер восстановил текст \texttt{``Saliy Vladislav''} --- полностью совпадает с переданным (п.12).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{rgr_sync_correlation.png}
+    \caption{Принятый зашумлённый сигнал и пик корреляционной синхронизации (п.7--8)}
+    \label{fig:sync}
+\end{figure}
+
+\subsection*{Пункт 13. Спектры}
+Построены спектры передаваемого и принятого (зашумлённого) сигналов (рис.~\ref{fig:spec1}), а также спектры при уменьшенной ($N/2$), средней ($N$) и удвоенной ($2N$) длительности символа (рис.~\ref{fig:spec2}). Чем короче символ (больше битовая скорость), тем шире спектр, и наоборот~\cite{osms_rgr}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{rgr_spectra_tx_rx.png}
+    \caption{Спектры передаваемого и принятого зашумлённого сигналов}
+    \label{fig:spec1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{rgr_spectra_durations.png}
+    \caption{Спектры при разной длительности символа ($N/2$, $N$, $2N$)}
+    \label{fig:spec2}
+\end{figure}
+
+\subsection*{Скриншот консоли (фрагмент вывода программы)}
+\VerbatimInput[fontsize=\scriptsize, frame=single, breaklines=true]{rgr_output.txt}
+
+% ======================= 5. ЗАКЛЮЧЕНИЕ =======================
+\chapter{Заключение}
+Построена и успешно проверена сквозная имитационная модель цифрового канала связи, объединяющая методы практических работ №4 и №5~\cite{osms_rgr,osms_zanyatie5}.
+\begin{enumerate}
+    \item Текст \texttt{Saliy Vladislav} закодирован ASCII ($120$ бит), к нему добавлен CRC-7 с порождающим полиномом варианта 18 $G=(x+1)^7$; в начало помещён 31-битный синхросигнал --- код Голда из работы №4.
+    \item Реализована амплитудная модуляция ($N=8$ отсчётов на бит) и модель канала с аддитивным гауссовым шумом ($\sigma=0{,}2$).
+    \item Корреляционный приём корректно обнаружил начало синхросигнала (пик на отсчёте $100$, ошибка $0$ отсчётов), демодуляция по порогу восстановила все $158$ бит.
+    \item Проверка CRC подтвердила отсутствие ошибок, ASCII-декодер восстановил исходный текст без искажений --- совпадение с переданным $100\%$.
+    \item Анализ спектров подтвердил связь длительности символа с шириной спектра: уменьшение символа расширяет спектр, увеличение --- сужает.
+\end{enumerate}
+
+\vspace{2em}
+\begin{center}
+\textbf{Репозиторий с кодом:}\\[6pt]
+\url{https://github.com/saliyvlad/OSMS/tree/RGR}\\[10pt]
+\includegraphics[width=0.4\textwidth]{qr_repoRGR.png}
+\end{center}
+
+\printbibliography[title=Список использованных источников]
+
+\end{document}

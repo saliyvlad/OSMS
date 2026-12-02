@@ -1,10 +1,4 @@
 # -*- coding: utf-8 -*-
-"""
-Генератор отчёта по Практической работе №2 (Занятие №2).
-Читает results.json и PNG-графики, собирает:
-  - Отчёт.md   (редактируемый, для вставки в шаблон Word)
-  - report_body.html (самодостаточный HTML-фрагмент с встроенными картинками)
-"""
 
 import os
 import json
@@ -20,14 +14,12 @@ c231 = R["cost231_params"]
 mac = R["macro"]
 mic = R["micro"]
 
-
 def b64(name):
     path = os.path.join(HERE, name)
     if not os.path.exists(path):
         return ""
     with open(path, "rb") as fp:
         return "data:image/png;base64," + base64.b64encode(fp.read()).decode()
-
 
 IMG = {
     "indoor": b64("task3_indoor_models.png"),
@@ -42,8 +34,6 @@ STUDENT = "Салий Владислав Павлович"
 GROUP = "ИКС-431"
 YEAR = "2026"
 
-# ---------------------------- ТЕКСТ ОТЧЁТА ----------------------------
-# Формулы подстановки (для прозрачности вычислений)
 formulas = {
     "TN_DL": f"-174 + 10·log10({inp['BW_DL_MHz']:.0f}·10⁶) = {lb['ThermalNoise_DL']:.2f} дБм",
     "TN_UL": f"-174 + 10·log10({inp['BW_UL_MHz']:.0f}·10⁶) = {lb['ThermalNoise_UL']:.2f} дБм",
@@ -91,7 +81,6 @@ qa = [
      "учитывают только потери джампера 0.5 дБ."),
 ]
 
-# ---------------------------- MARKDOWN ----------------------------
 md = []
 md.append(f"# Практическая работа №2. {STUDENT}, гр. {GROUP}\n")
 md.append("**Занятие №2. Проектирование радиопокрытия мобильных сетей. "
@@ -182,19 +171,16 @@ with open(os.path.join(HERE, "Отчёт.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(md))
 print("Создан Отчёт.md")
 
-# ---------------------------- HTML (body-only fragment) ----------------------------
 def img_block(key, alt):
     if not IMG[key]:
         return f"<p class='warn'>Не найден график: {alt}</p>"
     return f"<figure><img src='{IMG[key]}' alt='{alt}'/><figcaption>{alt}</figcaption></figure>"
-
 
 def qa_html():
     out = []
     for i, (q, a) in enumerate(qa, 1):
         out.append(f"<li><b>{i}) {q}</b><p>{a}</p></li>")
     return "\n".join(out)
-
 
 html = f"""
 <style>
